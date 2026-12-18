@@ -336,6 +336,9 @@ codeForm.addEventListener("submit", async (event) => {
   setBusy(codeCheckButton, true, "正在验证卡密");
   try {
     const preview = await request("/preview", { code });
+    if (preview.status === "disabled") {
+      throw new Error("此卡密已临时禁用，请联系网站客服人工对接。");
+    }
     if (preview.status !== "unused") {
       throw new Error(
         removeProviderBrand(
